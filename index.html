@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>¿Es mejor ser temido o respetado?</title>
+  <style>
+    :root{
+      --black:#0b0b0a;
+      --charcoal:#2d2b2b;
+      --forest:#26382b;
+      --forest-2:#334736;
+      --taupe:#9f7b5c;
+      --sage:#c4ccba;
+      --cream:#eee7d8;
+      --marble:#f8f5ee;
+      --white:#ffffff;
+      --muted:#6f6a61;
+      --line:rgba(38,56,43,.18);
+      --shadow:0 20px 60px rgba(11,11,10,.16);
+      --radius:26px;
+    }
+
+    *{box-sizing:border-box}
+
+    html{
+      scroll-behavior:smooth;
+      -webkit-text-size-adjust:100%;
+    }
+
+    body{
+      margin:0;
+      color:var(--black);
+      font-family:"PT Sans","Segoe UI",Arial,sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(196,204,186,.64), transparent 26%),
+        radial-gradient(circle at 90% 5%, rgba(159,123,92,.24), transparent 28%),
+        linear-gradient(180deg, #f9f6ef 0%, #eee7d8 44%, #e8dfcf 100%);
+      line-height:1.55;
+      overflow-x:hidden;
+    }
+
+    img{
+      max-width:100%;
+      height:auto;
+    }
+
+    .page{
+      width:min(1220px, calc(100% - 32px));
+      margin:0 auto;
+      padding:clamp(16px,3vw,30px) 0 clamp(38px,6vw,70px);
+    }
+
+    .cover{
+      display:grid;
+      grid-template-columns:minmax(0,1.05fr) minmax(340px,.95fr);
+      gap:0;
+      min-height:clamp(360px,46vw,470px);
+      border-radius:clamp(22px,3vw,36px);
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      border:1px solid rgba(38,56,43,.14);
+      background:var(--marble);
+      position:relative;
+    }
+
+    .cover::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        linear-gradient(90deg, rgba(248,245,238,.96) 0%, rgba(248,245,238,.86) 46%, rgba(38,56,43,.05) 100%);
+      pointer-events:none;
+      z-index:1;
+    }
+
+    .cover-text{
+      position:relative;
+      z-index:2;
+      padding:clamp(30px,5vw,58px);
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      min-width:0;
+    }
+
+    .small-label{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      width:max-content;
+      max-width:100%;
+      margin-bottom:18px;
+      padding:9px 15px;
+      border-radius:999px;
+      color:var(--forest);
+      border:1px solid rgba(38,56,43,.25);
+      background:rgba(196,204,186,.48);
+      font-weight:800;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      font-size:clamp(.68rem,1.4vw,.78rem);
+      white-space:normal;
+    }
+
+    .small-label span{
+      width:9px;
+      height:9px;
+      background:var(--taupe);
+      border-radius:50%;
+      display:inline-block;
+      flex:0 0 auto;
+    }
+
+    h1{
+      margin:0;
+      font-size:clamp(2.35rem,8vw,5.45rem);
+      line-height:.96;
+      letter-spacing:clamp(.08em,1.5vw,.16em);
+      font-weight:400;
+      color:var(--forest);
+      text-transform:uppercase;
+      overflow-wrap:anywhere;
+    }
+
+    .cover-question{
+      margin-top:20px;
+      font-size:clamp(1rem,2.1vw,1.42rem);
+      max-width:650px;
+      color:var(--charcoal);
+      font-weight:650;
+    }
+
+    .cover-line{
+      width:min(142px,48%);
+      height:3px;
+      background:linear-gradient(90deg,var(--black),var(--forest),var(--taupe));
+      margin-top:28px;
+      border-radius:999px;
+    }
+
+    .cover-art{
+      position:relative;
+      z-index:0;
+      min-height:100%;
+      background:
+        linear-gradient(135deg, rgba(38,56,43,.86), rgba(45,43,43,.9)),
+        url("data:image/svg+xml,%3Csvg width='900' height='900' viewBox='0 0 900 900' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cfilter id='grain'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 .13'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3C/defs%3E%3Crect width='900' height='900' fill='%2326382b'/%3E%3Ccircle cx='740' cy='140' r='170' fill='%239f7b5c' opacity='.55'/%3E%3Ccircle cx='180' cy='680' r='230' fill='%23c4ccba' opacity='.32'/%3E%3Cpath d='M165 240 C260 120, 410 160, 470 270 S690 420, 760 305' fill='none' stroke='%23eee7d8' stroke-width='4' opacity='.35'/%3E%3Cpath d='M150 520 C240 450, 310 590, 410 520 S600 410, 720 540' fill='none' stroke='%23eee7d8' stroke-width='2' opacity='.28'/%3E%3Crect x='95' y='85' width='250' height='290' rx='35' fill='%230b0b0a' opacity='.36'/%3E%3Crect x='390' y='360' width='310' height='330' rx='42' fill='%23eee7d8' opacity='.18'/%3E%3Crect x='520' y='100' width='205' height='220' rx='34' fill='%23c4ccba' opacity='.18'/%3E%3Cg filter='url(%23grain)' opacity='.8'%3E%3Crect width='900' height='900'/%3E%3C/g%3E%3C/svg%3E");
+      background-size:cover;
+      overflow:hidden;
+    }
+
+    .mood-card{
+      position:absolute;
+      border-radius:clamp(20px,3vw,28px);
+      overflow:hidden;
+      box-shadow:0 22px 45px rgba(0,0,0,.24);
+      border:clamp(5px,1vw,8px) solid rgba(248,245,238,.9);
+      background:var(--cream);
+    }
+
+    .mood-card.one{
+      width:clamp(190px,25vw,280px);
+      height:clamp(135px,17vw,185px);
+      right:clamp(22px,5vw,62px);
+      top:clamp(26px,4vw,52px);
+    }
+
+    .mood-card.two{
+      width:clamp(160px,23vw,245px);
+      height:clamp(160px,23vw,245px);
+      left:clamp(20px,4vw,44px);
+      bottom:clamp(28px,4vw,42px);
+      border-radius:50%;
+    }
+
+    .mood-card.three{
+      width:clamp(155px,21vw,230px);
+      height:clamp(155px,21vw,230px);
+      right:clamp(52px,8vw,128px);
+      bottom:clamp(36px,5vw,58px);
+      transform:rotate(-5deg);
+    }
+
+    .leaf{
+      width:100%;
+      height:100%;
+      background:
+        radial-gradient(circle at 30% 28%, rgba(255,255,255,.62), transparent 12%),
+        radial-gradient(ellipse at 50% 80%, rgba(11,11,10,.55), transparent 42%),
+        linear-gradient(135deg, #1d2b22, #394c38 58%, #c4ccba);
+      position:relative;
+    }
+
+    .leaf::before{
+      content:"";
+      position:absolute;
+      width:52%;
+      height:52%;
+      border-radius:68% 32% 69% 31% / 61% 41% 59% 39%;
+      background:#c4ccba;
+      left:25%;
+      top:13%;
+      transform:rotate(-30deg);
+      box-shadow:46px 55px 0 -18px #9f7b5c, 88px 106px 0 -34px #eee7d8;
+      opacity:.85;
+    }
+
+    .marble{
+      width:100%;
+      height:100%;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.8), transparent 40%),
+        repeating-linear-gradient(120deg, rgba(45,43,43,.12) 0 2px, transparent 2px 25px),
+        linear-gradient(135deg, #f9f6ef, #d7d0c2);
+    }
+
+    .lamp{
+      width:100%;
+      height:100%;
+      background:
+        radial-gradient(circle at 52% 36%, rgba(255,248,222,.95), transparent 23%),
+        radial-gradient(circle at 52% 36%, rgba(159,123,92,.65), transparent 43%),
+        linear-gradient(160deg, #0b0b0a, #2d2b2b 70%, #9f7b5c);
+      position:relative;
+    }
+
+    .lamp::before{
+      content:"";
+      position:absolute;
+      width:36%;
+      height:36%;
+      left:31%;
+      top:30%;
+      border-radius:50%;
+      border:3px solid rgba(238,231,216,.75);
+      box-shadow:0 0 26px rgba(238,231,216,.65);
+    }
+
+    .palette-strip{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:18px;
+      align-items:center;
+    }
+
+    .palette-strip i{
+      width:clamp(30px,5vw,42px);
+      height:12px;
+      border-radius:999px;
+      display:block;
+      border:1px solid rgba(0,0,0,.08);
+    }
+
+    .palette-strip i:nth-child(1){background:var(--black)}
+    .palette-strip i:nth-child(2){background:var(--charcoal)}
+    .palette-strip i:nth-child(3){background:var(--forest)}
+    .palette-strip i:nth-child(4){background:var(--taupe)}
+    .palette-strip i:nth-child(5){background:var(--sage)}
+    .palette-strip i:nth-child(6){background:var(--cream)}
+
+    .section-head{
+      margin:clamp(34px,5vw,50px) 0 18px;
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:20px;
+    }
+
+    .section-head h2{
+      margin:0;
+      color:var(--forest);
+      font-size:clamp(1.22rem,3vw,2.1rem);
+      line-height:1.12;
+      letter-spacing:clamp(.06em,1vw,.12em);
+      text-transform:uppercase;
+      font-weight:500;
+      max-width:760px;
+    }
+
+    .section-head p{
+      margin:0;
+      max-width:430px;
+      color:var(--muted);
+      font-size:clamp(.92rem,1.5vw,.98rem);
+      text-align:right;
+    }
+
+    .table-card{
+      border-radius:clamp(18px,3vw,28px);
+      overflow:hidden;
+      background:rgba(248,245,238,.78);
+      border:1px solid var(--line);
+      box-shadow:var(--shadow);
+    }
+
+    .table-scroll{
+      width:100%;
+      overflow-x:auto;
+      -webkit-overflow-scrolling:touch;
+    }
+
+    table{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0;
+      table-layout:fixed;
+    }
+
+    thead th{
+      background:var(--charcoal);
+      color:var(--white);
+      text-align:left;
+      padding:20px 22px;
+      font-size:.91rem;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      font-weight:800;
+      border-right:1px solid rgba(255,255,255,.12);
+    }
+
+    thead th:nth-child(1){width:30%}
+    thead th:nth-child(2){width:35%}
+    thead th:nth-child(3){width:35%}
+
+    thead th:last-child{border-right:0}
+
+    tbody td{
+      vertical-align:top;
+      padding:clamp(18px,2.5vw,22px);
+      border-bottom:1px solid var(--line);
+      border-right:1px solid var(--line);
+      background:rgba(255,255,255,.36);
+      overflow-wrap:anywhere;
+      hyphens:auto;
+    }
+
+    tbody tr:nth-child(even) td{
+      background:rgba(196,204,186,.18);
+    }
+
+    tbody tr:last-child td{border-bottom:0}
+    tbody td:last-child{border-right:0}
+
+    .profile{
+      display:flex;
+      align-items:flex-start;
+      gap:15px;
+      min-width:0;
+    }
+
+    .avatar{
+      width:clamp(58px,7vw,74px);
+      height:clamp(58px,7vw,74px);
+      flex:0 0 clamp(58px,7vw,74px);
+      border-radius:50%;
+      overflow:hidden;
+      border:3px solid var(--cream);
+      box-shadow:0 10px 24px rgba(11,11,10,.18);
+      background:linear-gradient(135deg,var(--forest),var(--taupe));
+      position:relative;
+      display:grid;
+      place-items:center;
+    }
+
+    .avatar img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      filter:saturate(.86) contrast(1.08);
+    }
+
+    .avatar span{
+      display:none;
+      color:var(--cream);
+      font-weight:800;
+      letter-spacing:.08em;
+      font-size:1.05rem;
+    }
+
+    .avatar.no-img span{display:grid}
+    .avatar.no-img img{display:none}
+
+    .profile h3{
+      margin:2px 0 5px;
+      font-size:clamp(.98rem,1.6vw,1.08rem);
+      color:var(--forest);
+      line-height:1.18;
+    }
+
+    .profile p{
+      margin:0;
+      color:var(--muted);
+      font-size:clamp(.86rem,1.4vw,.92rem);
+    }
+
+    td strong{
+      color:var(--forest);
+    }
+
+    .source{
+      display:inline-flex;
+      margin-top:10px;
+      color:var(--forest);
+      border-bottom:1px solid rgba(38,56,43,.35);
+      text-decoration:none;
+      font-weight:800;
+      font-size:.88rem;
+    }
+
+    .source:hover{
+      color:var(--taupe);
+      border-color:var(--taupe);
+    }
+
+    .argument{
+      color:#221f1d;
+    }
+
+    .postura{
+      color:#2d2b2b;
+    }
+
+    .final{
+      margin-top:clamp(36px,5vw,50px);
+      display:grid;
+      grid-template-columns:minmax(250px,.72fr) minmax(0,1.28fr);
+      gap:26px;
+      align-items:stretch;
+    }
+
+    .final-title{
+      border-radius:clamp(20px,3vw,30px);
+      padding:clamp(24px,4vw,34px);
+      background:
+        linear-gradient(135deg, rgba(196,204,186,.92), rgba(238,231,216,.9)),
+        var(--cream);
+      border:1px solid var(--line);
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
+      min-width:0;
+    }
+
+    .final-title::after{
+      content:"";
+      position:absolute;
+      right:-54px;
+      bottom:-60px;
+      width:190px;
+      height:190px;
+      border-radius:50%;
+      background:rgba(159,123,92,.22);
+    }
+
+    .final-title span{
+      display:block;
+      color:var(--taupe);
+      font-size:.82rem;
+      font-weight:900;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      margin-bottom:14px;
+    }
+
+    .final-title h2{
+      margin:0;
+      font-size:clamp(1.55rem,4vw,3.1rem);
+      line-height:1.05;
+      color:var(--forest);
+      letter-spacing:.06em;
+      text-transform:uppercase;
+      font-weight:500;
+      position:relative;
+      z-index:1;
+      overflow-wrap:anywhere;
+    }
+
+    .final-text{
+      border-radius:clamp(20px,3vw,30px);
+      padding:clamp(24px,4vw,36px);
+      color:var(--cream);
+      background:
+        radial-gradient(circle at 90% 10%, rgba(159,123,92,.32), transparent 34%),
+        linear-gradient(135deg, var(--forest), var(--charcoal));
+      box-shadow:var(--shadow);
+      border:1px solid rgba(238,231,216,.2);
+      min-width:0;
+    }
+
+    .final-text p{
+      margin:0 0 18px;
+      font-size:clamp(.98rem,1.65vw,1.06rem);
+      overflow-wrap:anywhere;
+    }
+
+    .final-text p:last-child{
+      margin-bottom:0;
+      padding-top:18px;
+      border-top:1px solid rgba(238,231,216,.24);
+      font-weight:700;
+      color:#fff9ec;
+    }
+
+    @media (max-width:1100px){
+      .cover{
+        grid-template-columns:minmax(0,1.1fr) minmax(300px,.9fr);
+      }
+
+      table{
+        min-width:960px;
+      }
+    }
+
+    @media (max-width:860px){
+      .page{
+        width:min(100% - 24px, 760px);
+      }
+
+      .cover{
+        grid-template-columns:1fr;
+      }
+
+      .cover::before{
+        background:linear-gradient(180deg, rgba(248,245,238,.97) 0%, rgba(248,245,238,.86) 62%, rgba(38,56,43,.08) 100%);
+      }
+
+      .cover-art{
+        min-height:270px;
+        order:2;
+      }
+
+      .cover-text{
+        order:1;
+      }
+
+      .section-head{
+        display:block;
+      }
+
+      .section-head p{
+        text-align:left;
+        margin-top:10px;
+      }
+
+      .table-scroll{
+        overflow:visible;
+      }
+
+      table, thead, tbody, tr, th, td{
+        display:block;
+        width:100%;
+        min-width:0;
+      }
+
+      thead{
+        display:none;
+      }
+
+      tbody{
+        padding:14px;
+        display:block;
+      }
+
+      tbody tr{
+        display:block;
+        margin:0 0 16px;
+        border:1px solid var(--line);
+        border-radius:22px;
+        overflow:hidden;
+        background:rgba(255,255,255,.62);
+        box-shadow:0 12px 30px rgba(11,11,10,.08);
+      }
+
+      tbody tr:last-child{
+        margin-bottom:0;
+      }
+
+      tbody td{
+        border-right:0;
+        padding:18px;
+        background:transparent !important;
+      }
+
+      tbody td:not(:last-child){
+        border-bottom:1px solid var(--line);
+      }
+
+      tbody td::before{
+        content:attr(data-label);
+        display:block;
+        color:var(--taupe);
+        font-weight:900;
+        text-transform:uppercase;
+        letter-spacing:.1em;
+        font-size:.75rem;
+        margin-bottom:8px;
+      }
+
+      .profile{
+        align-items:center;
+      }
+
+      .final{
+        grid-template-columns:1fr;
+        gap:16px;
+      }
+    }
+
+    @media (max-width:520px){
+      .page{
+        width:min(100% - 18px, 520px);
+        padding-top:10px;
+      }
+
+      .cover{
+        border-radius:20px;
+      }
+
+      .cover-text{
+        padding:28px 20px;
+      }
+
+      .small-label{
+        letter-spacing:.08em;
+        padding:8px 12px;
+      }
+
+      .cover-art{
+        min-height:220px;
+      }
+
+      .mood-card.one{
+        right:12px;
+        top:24px;
+      }
+
+      .mood-card.two{
+        left:14px;
+        bottom:28px;
+      }
+
+      .mood-card.three{
+        right:42px;
+        bottom:36px;
+      }
+
+      .section-head h2{
+        letter-spacing:.05em;
+      }
+
+      tbody{
+        padding:10px;
+      }
+
+      tbody tr{
+        border-radius:18px;
+      }
+
+      tbody td{
+        padding:16px 14px;
+      }
+
+      .profile{
+        gap:12px;
+      }
+
+      .final-text,
+      .final-title{
+        padding:22px 18px;
+      }
+    }
+
+    @media (max-width:370px){
+      h1{
+        letter-spacing:.04em;
+      }
+
+      .profile{
+        display:block;
+      }
+
+      .avatar{
+        margin-bottom:10px;
+      }
+
+      .cover-art{
+        min-height:190px;
+      }
+    }
+
+    @media print{
+      body{
+        background:white;
+      }
+
+      .page{
+        width:100%;
+        max-width:none;
+        padding:12px;
+      }
+
+      .cover, .table-card, .final-title, .final-text{
+        box-shadow:none;
+      }
+
+      .cover-art{
+        display:none;
+      }
+
+      .cover{
+        display:block;
+        min-height:auto;
+      }
+
+      .cover-text{
+        padding:26px;
+      }
+
+      h1{
+        font-size:42px;
+      }
+
+      table{
+        min-width:0;
+        table-layout:auto;
+      }
+
+      .final{
+        display:block;
+      }
+
+      .final-title{
+        margin-bottom:14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="cover">
+      <div class="cover-text">
+        <div class="small-label"><span></span> Filosofía · Debate grupal</div>
+        <h1>Miedo<br>vs<br>Respeto</h1>
+        <div class="cover-question">Dilema filosófico: ¿Es mejor ser temido o respetado?</div>
+        <div class="cover-line"></div>
+        <div class="palette-strip" aria-label="Paleta de colores">
+          <i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+      <div class="cover-art" aria-hidden="true">
+        <div class="mood-card one"><div class="marble"></div></div>
+        <div class="mood-card two"><div class="leaf"></div></div>
+        <div class="mood-card three"><div class="lamp"></div></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Postura A: Ser temido puede imponer orden</h2>
+        <p>Estos autores ayudan a defender que el temor puede funcionar como mecanismo de obediencia, límite o control.</p>
+      </div>
+
+      <div class="table-card">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Perfil</th>
+                <th>Postura</th>
+                <th>Argumento</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Perfil">
+                  <div class="profile">
+                    <div class="avatar">
+                      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Santi_di_Tito_-_Niccolo_Machiavelli%27s_portrait_-_Palazzo_Vecchio.jpg" alt="Retrato de Nicolás Maquiavelo" loading="lazy" onerror="this.parentElement.classList.add('no-img')">
+                      <span>NM</span>
+                    </div>
+                    <div>
+                      <h3>Nicolás Maquiavelo</h3>
+                      <p>Filósofo político, diplomático y funcionario florentino del Renacimiento.</p>
+                    </div>
+                  </div>
+                </td>
+                <td data-label="Postura" class="postura">
+                  En <em>El príncipe</em>, sostiene que, si no se puede ser amado y temido al mismo tiempo, es más seguro ser temido. Pero aclara que no se debe llegar a ser odiado.
+                  <br><a class="source" href="https://www.britannica.com/biography/Niccolo-Machiavelli" target="_blank" rel="noopener">Fuente</a>
+                </td>
+                <td data-label="Argumento" class="argument">
+                  Desde esta postura, ser temido puede ser útil porque garantiza obediencia y evita que los demás se aprovechen de la autoridad. Sin embargo, el miedo debe tener límites, porque si se convierte en odio, la autoridad se destruye.
+                </td>
+              </tr>
+
+              <tr>
+                <td data-label="Perfil">
+                  <div class="profile">
+                    <div class="avatar">
+                      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Thomas_Hobbes_by_John_Michael_Wright_(colour)_(3x4_cropped).jpg" alt="Retrato de Thomas Hobbes" loading="lazy" onerror="this.parentElement.classList.add('no-img')">
+                      <span>TH</span>
+                    </div>
+                    <div>
+                      <h3>Thomas Hobbes</h3>
+                      <p>Filósofo político inglés, autor de <em>Leviatán</em> y defensor del contrato social.</p>
+                    </div>
+                  </div>
+                </td>
+                <td data-label="Postura" class="postura">
+                  Hobbes afirma que los acuerdos sin una autoridad fuerte que los haga cumplir son solo palabras. Para él, el temor a una autoridad evita el desorden y la violencia social.
+                  <br><a class="source" href="https://www.britannica.com/biography/Thomas-Hobbes" target="_blank" rel="noopener">Fuente</a>
+                </td>
+                <td data-label="Argumento" class="argument">
+                  Este argumento defiende que cierta forma de temor puede ser necesaria para mantener el orden. Si nadie teme las consecuencias, las normas pueden perder fuerza y cada persona actuaría solo por interés propio.
+                </td>
+              </tr>
+
+              <tr>
+                <td data-label="Perfil">
+                  <div class="profile">
+                    <div class="avatar">
+                      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Statue_Of_Han_Fei.png" alt="Estatua de Han Fei" loading="lazy" onerror="this.parentElement.classList.add('no-img')">
+                      <span>HF</span>
+                    </div>
+                    <div>
+                      <h3>Han Fei</h3>
+                      <p>Filósofo chino de la escuela legalista, asociado a la defensa de leyes firmes y castigos claros.</p>
+                    </div>
+                  </div>
+                </td>
+                <td data-label="Postura" class="postura">
+                  El legalismo chino defendía leyes firmes, autoridad centralizada, premios y castigos para mantener el orden social.
+                  <br><a class="source" href="https://plato.stanford.edu/entries/chinese-legalism/" target="_blank" rel="noopener">Fuente</a>
+                </td>
+                <td data-label="Argumento" class="argument">
+                  Según esta postura, ser temido puede ser efectivo porque las personas obedecen cuando saben que sus actos tienen consecuencias claras. No se confía solo en la bondad de las personas, sino en reglas firmes.
+                </td>
+              </tr>
+
+              <tr>
+                <td data-label="Perfil">
+                  <div class="profile">
+                    <div class="avatar">
+                      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Max_Weber_1894.jpg" alt="Retrato de Max Weber" loading="lazy" onerror="this.parentElement.classList.add('no-img')">
+                      <span>MW</span>
+                    </div>
+                    <div>
+                      <h3>Max Weber</h3>
+                      <p>Sociólogo alemán, considerado uno de los fundadores de la sociología moderna.</p>
+                    </div>
+                  </div>
+                </td>
+                <td data-label="Postura" class="postura">
+                  Weber señala que el Estado se define por reclamar el monopolio del uso legítimo de la fuerza física dentro de un territorio.
+                  <br><a class="source" href="https://www.balliol.ox.ac.uk/sites/default/files/politics_as_a_vocation_extract.pdf" target="_blank" rel="noopener">Fuente</a>
+                </td>
+                <td data-label="Argumento" class="argument">
+                  Aplicado al dilema, una autoridad necesita tener capacidad real de imponer límites. No necesariamente debe abusar del miedo, pero sí debe ser tomada en serio. Una autoridad que no puede corregir ni sancionar puede perder respeto.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Postura B: Ser respetado construye autoridad verdadera</h2>
+        <p>Estos autores permiten defender que el respeto es más humano, legítimo y duradero que la obediencia basada en miedo.</p>
+      </div>
+
+      <div class="table-card">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Perfil</th>
+                <th>Postura</th>
+                <th>Argumento</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Perfil">
+                  <div class="profile">
+                    <div class="avatar">
+                      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Jean-Jacques_Rousseau_(painted_portrait).jpg" alt="Retrato de Jean-Jacques Rousseau" loading="lazy" onerror="this.parentElement.classList.add('no-img')">
+                      <span>JR</span>
+                    </div>
+                    <div>
+                      <h3>Jean-Jacques Rousseau</h3>
+                      <p>Filósofo, escritor y teórico político ginebrino, autor de <em>El contrato social</em>.</p>
+                    </div>
+                  </div>
+                </td>
+                <td data-label="Postura" class="postura">
+                  En <em>El contrato social</em>, Rousseau sostiene que la fuerza no crea verdadera autoridad moral; obedecer por miedo es una necesidad, no una decisión libre.
+                  <br><a class="source" href="https://www.britannica.com/biography/Jean-Jacques-Rousseau" target="_blank" rel="noopener">Fuente</a>
+                </td>
+                <td data-label="Argumento" class="argument">
+                  Este argumento defiende que ser respetado es mejor que ser temido, porque el miedo obliga, pero no convence. Una autoridad verdadera no se basa solo en fuerza, sino en legitimidad y aceptación.
+                </td>
+              </tr>
+
+              <tr>
+                <td data-label="Perfil">
+                  <div class="profile">
+                    <div class="avatar">
+                      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kant_gemaelde_3.jpg" alt="Retrato de Immanuel Kant" loading="lazy" onerror="this.parentElement.classList.add('no-img')">
+                      <span>IK</span>
+                    </div>
+                    <div>
+                      <h3>Immanuel Kant</h3>
+                      <p>Filósofo alemán de la Ilustración y fundador de la filosofía crítica.</p>
+                    </div>
+                  </div>
+                </td>
+                <td data-label="Postura" class="postura">
+                  Kant plantea que las personas deben ser tratadas como fines en sí mismas y nunca solamente como medios para lograr un objetivo.
+                  <br><a class="source" href="https://plato.stanford.edu/entries/kant-moral/" target="_blank" rel="noopener">Fuente</a>
+                </td>
+                <td data-label="Argumento" class="argument">
+                  Desde Kant, provocar miedo para controlar a otros puede ser moralmente incorrecto, porque convierte a las personas en instrumentos de obediencia. El respeto es superior porque reconoce la dignidad humana.
+                </td>
+              </tr>
+
+              <tr>
+                <td data-label="Perfil">
+                  <div class="profile">
+                    <div class="avatar">
+                      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Aristotle_Altemps_Inv8575.jpg" alt="Busto de Aristóteles" loading="lazy" onerror="this.parentElement.classList.add('no-img')">
+                      <span>AR</span>
+                    </div>
+                    <div>
+                      <h3>Aristóteles</h3>
+                      <p>Filósofo griego, discípulo de Platón y uno de los pensadores más influyentes de la filosofía antigua.</p>
+                    </div>
+                  </div>
+                </td>
+                <td data-label="Postura" class="postura">
+                  Aristóteles sostiene que una autoridad justa debe orientarse al bien común, no al interés personal de quien manda.
+                  <br><a class="source" href="https://plato.stanford.edu/entries/aristotle-politics/" target="_blank" rel="noopener">Fuente</a>
+                </td>
+                <td data-label="Argumento" class="argument">
+                  Según esta postura, una persona respetada dirige con justicia y busca el bien de todos. En cambio, quien solo busca ser temido puede caer en una forma de dominio injusto o abusivo.
+                </td>
+              </tr>
+
+              <tr>
+                <td data-label="Perfil">
+                  <div class="profile">
+                    <div class="avatar">
+                      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Confucius_Tang_Dynasty.jpg" alt="Retrato de Confucio" loading="lazy" onerror="this.parentElement.classList.add('no-img')">
+                      <span>CO</span>
+                    </div>
+                    <div>
+                      <h3>Confucio</h3>
+                      <p>Maestro y filósofo chino, referente del pensamiento ético y político oriental.</p>
+                    </div>
+                  </div>
+                </td>
+                <td data-label="Postura" class="postura">
+                  En las <em>Analectas</em>, Confucio afirma que si se guía al pueblo solo con castigos, las personas evitarán la sanción, pero no desarrollarán vergüenza moral; en cambio, si se guía con virtud, mejoran por convicción.
+                  <br><a class="source" href="https://ctext.org/analects/wei-zheng" target="_blank" rel="noopener">Fuente</a>
+                </td>
+                <td data-label="Argumento" class="argument">
+                  Este argumento defiende que el respeto transforma más que el miedo. El miedo puede hacer que alguien obedezca cuando lo observan, pero el respeto y el ejemplo hacen que actúe bien incluso cuando nadie lo vigila.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="final">
+      <div class="final-title">
+        <span>Cierre del debate</span>
+        <h2>Postura final del grupo</h2>
+      </div>
+      <div class="final-text">
+        <p>Como grupo, consideramos que es mejor ser respetado que ser temido. Reconocemos que el temor puede funcionar en ciertas situaciones, sobre todo cuando se necesita imponer límites, mantener el orden o evitar abusos. Autores como Maquiavelo, Hobbes, Han Fei y Weber ayudan a entender que el miedo puede producir obediencia rápida cuando las personas no respetan las normas por voluntad propia.</p>
+
+        <p>Sin embargo, creemos que esa obediencia no siempre representa una autoridad verdadera. Una persona temida puede lograr que otros hagan lo que quiere, pero muchas veces lo harán por presión y no porque consideren que esa autoridad sea justa. Además, cuando el miedo se usa demasiado, puede convertirse en rechazo, odio o rebeldía, y eso termina debilitando la relación entre quien dirige y quienes obedecen.</p>
+
+        <p>Por eso, nos parece más sólida la postura que defiende el respeto. Rousseau muestra que la fuerza no equivale a legitimidad; Kant recuerda que las personas no deben ser tratadas como simples medios; Aristóteles sostiene que la autoridad debe buscar el bien común; y Confucio enseña que el ejemplo y la virtud forman mejor que el castigo.</p>
+
+        <p>En conclusión, el miedo puede obligar por un momento, pero el respeto puede durar mucho más. Ser respetado no solo significa que otros obedezcan, sino que reconozcan tu autoridad por tu coherencia, justicia y forma de actuar. Por eso, para nosotros, la verdadera autoridad no se impone por miedo: se gana con respeto.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
